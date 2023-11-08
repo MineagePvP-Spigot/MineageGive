@@ -1,0 +1,10 @@
+name: MineageGive
+version: ${project.version}
+main: de.luzifer.givecommand.Core
+loadbefore:
+  - Essentials
+
+commands:
+  giveall:
+    description: give all an item
+    aliases: [mineagegiveall]

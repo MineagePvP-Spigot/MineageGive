@@ -1,0 +1,40 @@
+######################
+#
+#   Help
+#
+######################
+
+Help:
+  - "&8&m----------------------------------------------"
+  - "                                  &8&l[&3&lMineage&6&lPvP&8&l]"
+  - "&8&m----------------------------------------------"
+  - "&6/MineageGiveAll <item> <amount>"
+  - "&6/MineageGive Reload"
+  - "&8&m-------------------&r &7End Page &8&m-------------------"
+
+######################
+#
+#   MESSAGES
+#
+######################
+
+messages:
+  NoPermissions: "&cInsufficient Permission"
+  InGameOnly: "&cThat is an in-game only command"
+  PlayerNotFound: "&c&l[!] &cPlayer not found"
+  IncorrectUsage: "&cUSAGE: %usage%"
+  GiveAllIssue: '&c&l[!] &cYou must be holding an item in your hand'
+  IntegerIssue: "&c&l[!] &cThe amount must be a number"
+  ItemNotFound: "&c&l[!] &cThat item does not exist"
+  GiveAllGiven: "&c&l[!] &6Targets have received the item(s)"
+  Reload: "&8[&3Mineage&6Give&8] &fConfig Reloaded"
+
+######################
+#
+#   PERMISSIONS
+#
+######################
+# /MineageGiveAll - Give everyone an item [Aliases: /giveall]
+# Permission: mineage.admin
+# /MineageGive Reload - Reloads the config
+# Permission: mineage.admin
