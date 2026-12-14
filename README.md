@@ -27,3 +27,9 @@ Run `mvn clean package` with a Java 8 JDK. The plugin JAR is `target/GiveCommand
 | **Permission** | **Description** | **Default** |
 | --- | --- | --- |
 | `mineage.admin` | Use the give-all command | operator (Bukkit fallback) |
+
+## Placeholders
+
+| Placeholder | Where to use it | Description |
+| --- | --- | --- |
+| `%usage%` | `messages.IncorrectUsage` in `config.yml` | Shows the `/mineagegiveall` command syntax. |
