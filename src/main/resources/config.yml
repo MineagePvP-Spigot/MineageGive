@@ -29,12 +29,3 @@ messages:
   GiveAllGiven: "&c&l[!] &6Targets have received the item(s)"
   Reload: "&8[&3Mineage&6Give&8] &fConfig Reloaded"
 
-######################
-#
-#   PERMISSIONS
-#
-######################
-# /MineageGiveAll - Give everyone an item [Aliases: /giveall]
-# Permission: mineage.admin
-# /MineageGive Reload - Reloads the config
-# Permission: mineage.admin
