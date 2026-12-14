@@ -1,10 +1,14 @@
 name: MineageGive
 version: ${project.version}
 main: de.luzifer.givecommand.Core
-loadbefore:
-  - Essentials
+author: DebuffPvP
+loadbefore: [Essentials]
 
 commands:
   giveall:
-    description: give all an item
+    description: Copies the held stack to every other online player
     aliases: [mineagegiveall]
+    usage: /mineagegiveall
+  mineagegive:
+    description: Reloads the MineageGive messages
+    usage: /mineagegive reload
