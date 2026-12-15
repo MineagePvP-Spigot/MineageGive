@@ -102,7 +102,7 @@ public class MineageGiveTest {
         assertEquals("\u00a7c\u00a7l[!] \u00a7cPlayers not found", messages.noRecipients);
         assertEquals("\u00a7c\u00a7l[!] \u00a7cThat is an in-game only command", messages.inGameOnly);
         assertEquals(prefix + "\u00a7fConfig Reloaded", messages.reload);
-        assertEquals(prefix + "\u00a7cCould not reload config.yml", messages.reloadFailed);
+        assertEquals(prefix + "\u00a7cReload failed", messages.reloadFailed);
         assertEquals(prefix + "\u00a7cYou must be holding an item in your hand", messages.giveAllIssue);
         assertEquals(prefix + "\u00a76Targets have received the item(s)", messages.giveAllGiven);
         assertEquals(prefix + "\u00a7cCould not deliver the full gift to %failed% player(s)", messages.giveAllFailed);
@@ -116,7 +116,7 @@ public class MineageGiveTest {
         assertEquals("\u00a7b[Give] \u00a7fDone", messages.reload);
         assertEquals("\u00a7b[Give] \u00a7aSent", messages.giveAllGiven);
         assertEquals("", messages.giveAllIssue);
-        assertEquals("\u00a7b[Give] \u00a7cCould not reload config.yml", messages.reloadFailed);
+        assertEquals("\u00a7b[Give] \u00a7cReload failed", messages.reloadFailed);
     }
 
     @Test

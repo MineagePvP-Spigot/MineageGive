@@ -31,4 +31,4 @@ messages:
   NoRecipients: "&c&l[!] &cPlayers not found"
   GiveAllFailed: "&cCould not deliver the full gift to %failed% player(s)"
   Reload: "&fConfig Reloaded"
-  ReloadFailed: "&cCould not reload config.yml"
+  ReloadFailed: "&cReload failed"
