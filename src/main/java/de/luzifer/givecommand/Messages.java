@@ -21,16 +21,7 @@ final class Messages {
     final String reloadFailed;
 
     static Messages load(Reader reader, YamlConfiguration defaults) throws IOException, InvalidConfigurationException {
-        YamlConfiguration config = new YamlConfiguration();
-        try {
-            config.load(reader);
-        } catch (NullPointerException | IllegalArgumentException error) {
-            // Bukkit 1.8 can throw these for null or empty YAML keys while building sections.
-            throw new InvalidConfigurationException("Check for missing or empty YAML keys.", error);
-        }
-        if (!config.isConfigurationSection("messages")) {
-            throw new InvalidConfigurationException("Expected a messages section in config.yml.");
-        }
+        YamlConfiguration config = MessageConfig.read(reader);
         config.setDefaults(defaults);
         return new Messages(config);
     }
@@ -66,7 +57,8 @@ final class Messages {
                 }
                 String body = message.trim();
                 // Older configurations included the whole prefix in the Reload message.
-                if (body.startsWith(prefix + " ")) {
+                if (body.equals(prefix)) return prefix;
+                if (body.startsWith(prefix) && Character.isWhitespace(body.charAt(prefix.length()))) {
                     body = body.substring(prefix.length()).trim();
                 }
                 return body.isEmpty() ? "" : prefix + " " + body;

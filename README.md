@@ -9,7 +9,7 @@ Copies the stack in a staff member's hand to every other online player.
 ## Features
 
 * Keeps the sender's item and gives each recipient the original quantity, including names, lore, enchantments, durability and custom item data.
-* Fills matching partial stacks first, then empty slots. Only the excess drops at the recipient's feet. Other players can pick up dropped items.
+* Fills matching partial stacks first, then empty slots. Lower player inventory limits are respected on both merges and new stacks. Only the excess drops at the recipient's feet. Other players can pick up dropped items.
 * Splits oversized stacks at the item's stack limit. The held count must fit the Minecraft 1.8 saved item count range of 1 to 127.
 * Reports when nobody else is online. If a drop is blocked, the console identifies the affected player and the command continues with the other recipients. Check the log before repeating a giveaway because some items may already have arrived.
 
@@ -17,7 +17,7 @@ Copies the stack in a staff member's hand to every other online player.
 
 Place `MineageGive.jar` in `plugins/` and start the server. Keep your existing `plugins/MineageGive/config.yml`. Missing messages use the bundled defaults without rewriting your file.
 
-Edit the `messages` section, then run `/mineagegive reload`. Use `&` color codes or an empty quoted string to silence a message. If a reload fails, the previous messages stay active. At startup, a broken file is left in place and the plugin uses the bundled defaults until a successful reload.
+Edit the `messages` section, then run `/mineagegive reload`. Use `&` color codes or an empty quoted string to silence a message. Duplicate keys and missing values are reported during reload. If a reload fails, the previous messages stay active. At startup, a broken file is left in place and the plugin uses the bundled defaults until a successful reload.
 
 Set `messages.Prefix` to change the prefix on command feedback. The plugin adds one space after it. Use `Prefix: ""` to disable it. `InGameOnly`, `NoPermissions`, `PlayerNotFound`, `IncorrectUsage` and `NoRecipients` always use their own text and colors.
 

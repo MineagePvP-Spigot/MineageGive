@@ -63,6 +63,11 @@ final class GiveAll {
         if (limit <= 0) {
             throw new IllegalStateException("Invalid stack limit " + limit);
         }
+        // CraftInventory.addItem merges to the material limit even when a plugin lowered
+        // the player's inventory limit. Use the slot path only for those inventories.
+        if (limit < gift.getMaxStackSize()) {
+            return deliverCapped(inventory, gift, limit, drop);
+        }
         int missing = 0;
         int remaining = gift.getAmount();
         while (remaining > 0) {
@@ -77,6 +82,40 @@ final class GiveAll {
                     missing += count;
                 }
             }
+        }
+        return missing;
+    }
+
+    private static int deliverCapped(Inventory inventory, ItemStack gift, int limit,
+                                     Predicate<ItemStack> drop) {
+        int remaining = gift.getAmount();
+        // The 1.8 player inventory has 36 storage slots. Leave armor alone.
+        int slots = Math.min(inventory.getSize(), 36);
+        int[] empty = new int[slots];
+        int count = 0;
+        for (int slot = 0; slot < slots && remaining > 0; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack == null || stack.getType() == Material.AIR) {
+                empty[count++] = slot;
+            } else if (stack.getAmount() < limit && stack.isSimilar(gift)) {
+                int amount = Math.min(remaining, limit - stack.getAmount());
+                ItemStack merged = stack.clone();
+                merged.setAmount(stack.getAmount() + amount);
+                inventory.setItem(slot, merged);
+                remaining -= amount;
+            }
+        }
+        int missing = 0;
+        for (int index = 0; remaining > 0; index++) {
+            int amount = Math.min(remaining, limit);
+            ItemStack copy = gift.clone();
+            copy.setAmount(amount);
+            if (index < count) {
+                inventory.setItem(empty[index], copy);
+            } else if (!drop.test(copy)) {
+                missing += amount;
+            }
+            remaining -= amount;
         }
         return missing;
     }
